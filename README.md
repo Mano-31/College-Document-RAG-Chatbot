@@ -8,6 +8,12 @@ The College Document RAG Chatbot is an AI-powered application that allows users 
 
 It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information and generate context-based answers using a Large Language Model.
 
+## 🚀 Live Demo
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ai-fraud-detection-financial-risk.streamlit.app/)
+
+👉 **Live Dashboard:** [College Document RAG Chatbot](https://college-document-rag-chatbot.streamlit.app/)
+
 ## Features
 
 - Upload multiple college PDF documents.
