@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+.streamlit/secrets.toml
+data/college_documents/*
+!data/college_documents/.gitkeep
