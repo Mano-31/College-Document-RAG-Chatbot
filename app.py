@@ -3,6 +3,27 @@ from pathlib import Path
 from src.document_processor import extract_pages, chunk_pages
 from src.vector_store import build_index, search_index
 from src.rag_chain import generate_answer
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def get_groq_api_key():
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        try:
+            api_key = st.secrets["GROQ_API_KEY"]
+        except (KeyError, FileNotFoundError):
+            api_key = None
+
+    return api_key
+
+GROQ_API_KEY = get_groq_api_key()
+
+if not GROQ_API_KEY:
+    st.error("Groq API key missing. Please configure Streamlit Secrets.")
+    st.stop()
 
 st.set_page_config(page_title="College Document Assistant", page_icon="🎓", layout="wide")
 st.title("🎓 College Document RAG Chatbot")
@@ -35,7 +56,7 @@ with st.sidebar:
             st.success(f"Processed {len(uploads)} PDF(s) into {len(chunks)} text chunks.")
 
     st.divider()
-    st.caption("Required: add your GROQ_API_KEY to the .env file. See README.md.")
+    st.caption("Securely configured Groq API key is required to generate AI answers.")
 
 if st.session_state.index is None:
     st.info("Upload one or more college PDF documents in the sidebar, then click **Process documents**.")
